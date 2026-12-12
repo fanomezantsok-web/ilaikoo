@@ -1,0 +1,30 @@
+import { db } from './db.js';
+
+export function addExpense({ domainId, categoryId, name, price, description = '', image = null }) {
+  if (!domainId || !categoryId) return Promise.reject(new Error('Choisissez une catégorie.'));
+  if (!name.trim()) return Promise.reject(new Error('Le nom du produit est obligatoire.'));
+  if (!(price > 0)) return Promise.reject(new Error('Le prix doit être un nombre entier supérieur à 0.'));
+  return db.transaction('rw', db.expenses, db.images, async () => {
+    const imageId = image ? await db.images.add({ blob: image }) : null;
+    return db.expenses.add({
+      domainId, categoryId, name: name.trim(), price, description: description.trim(), imageId,
+      status: 'todo', createdAt: new Date().toISOString(), doneAt: null, domainName: null,
+    });
+  });
+}
+
+export function deleteExpense(id) {
+  return db.transaction('rw', db.expenses, db.images, async () => {
+    const e = await db.expenses.get(id);
+    if (e?.imageId) await db.images.delete(e.imageId);
+    await db.expenses.delete(id);
+  });
+}
+
+export const markDone = (id) => db.expenses.update(id, { status: 'done', doneAt: new Date().toISOString() });
+
+export async function restoreExpense(id) {
+  const e = await db.expenses.get(id);
+  if (!e?.domainId) throw new Error('Son domaine a été supprimé.');
+  return db.expenses.update(id, { status: 'todo', doneAt: null });
+}
