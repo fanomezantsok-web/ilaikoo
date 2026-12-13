@@ -26,7 +26,7 @@ export default function App() {
         <main className="content">
           <Routes>
             <Route path="/" element={<Accueil {...data} />} />
-            <Route path="/domaine/:id" element={<Domaine {...data} />} />
+            <Route path="/projet/:id" element={<Domaine {...data} />} />
             <Route path="/historique" element={<Historique {...data} />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

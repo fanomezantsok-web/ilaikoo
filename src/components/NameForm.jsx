@@ -17,7 +17,7 @@ export default function NameForm({ initial = '', action, onSubmit, onCancel }) {
 
   return (
     <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-      <label>Nom du domaine
+      <label>Nom du projet
         <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Apprentissage" autoFocus />
       </label>
       {error && <div className="error">{error}</div>}

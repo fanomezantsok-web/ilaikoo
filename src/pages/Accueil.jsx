@@ -18,11 +18,11 @@ export default function Accueil({ domains, expenses }) {
       <section className="hero">
         <div>Total général à dépenser</div>
         <div className="amount">{formatAr(totalTodo(expenses))}</div>
-        <div>{domains.length} domaine(s) · {count} produit(s)</div>
+        <div>{domains.length} projet(s) · {count} produit(s)</div>
       </section>
       <div className="row between">
-        <h1>Mes domaines</h1>
-        <button type="button" className="gold" onClick={() => setDialog({ type: 'create' })}>+ Nouveau domaine</button>
+        <h1>Mes projets</h1>
+        <button type="button" className="gold" onClick={() => setDialog({ type: 'create' })}>+ Nouveau projet</button>
       </div>
       <div className="grid">
         {domains.map((d) => (
@@ -33,18 +33,18 @@ export default function Accueil({ domains, expenses }) {
       </div>
 
       {dialog?.type === 'create' && (
-        <Modal title="Nouveau domaine" onClose={close}>
+        <Modal title="Nouveau projet" onClose={close}>
           <NameForm action="Créer" onCancel={close} onSubmit={async (name) => { await createDomain(name); close(); }} />
         </Modal>
       )}
       {dialog?.type === 'rename' && (
-        <Modal title="Renommer le domaine" onClose={close}>
+        <Modal title="Renommer le projet" onClose={close}>
           <NameForm initial={dialog.domain.name} action="Enregistrer" onCancel={close}
             onSubmit={async (name) => { await renameDomain(dialog.domain.id, name); close(); }} />
         </Modal>
       )}
       {dialog?.type === 'delete' && (
-        <Confirm title={`Supprimer « ${dialog.domain.name} » ?`} tone="red" action="Supprimer le domaine"
+        <Confirm title={`Supprimer « ${dialog.domain.name} » ?`} tone="red" action="Supprimer le projet"
           text="Ses produits à acheter et ses catégories seront effacés. Les achats effectués restent dans l’historique."
           onConfirm={() => deleteDomain(dialog.domain.id)} onClose={close} />
       )}

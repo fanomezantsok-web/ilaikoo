@@ -4,7 +4,7 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import Confirm from '../components/Confirm.jsx';
 import ExpenseForm from '../components/ExpenseForm.jsx';
-import ExpenseTable from '../components/ExpenseTable.jsx';
+import ExpenseGrid from '../components/ExpenseGrid.jsx';
 import { db } from '../db/db.js';
 import { deleteExpense, markDone } from '../db/expenses.js';
 import { downloadPdf } from '../services/pdf.js';
@@ -28,7 +28,7 @@ export default function Domaine({ domains, expenses }) {
 
   return (
     <>
-      <Link to="/">← Mes domaines</Link>
+      <Link to="/">← Mes projets</Link>
       <div className="row between">
         <div>
           <h1>{domain.name}</h1>
@@ -55,14 +55,16 @@ export default function Domaine({ domains, expenses }) {
         </label>
       </div>
 
-      <ExpenseTable expenses={shown} categories={categories}
+      
+      <ExpenseGrid expenses={shown} categories={categories}
         onDone={(expense) => setConfirm({ type: 'done', expense })}
         onDelete={(expense) => setConfirm({ type: 'delete', expense })} />
+
 
       {adding && <ExpenseForm domain={domain} categories={categories} onClose={() => setAdding(false)} />}
       {confirm?.type === 'done' && (
         <Confirm title="Dépense effectuée ?" action="✓ Oui, effectuée" tone="green"
-          text={`« ${confirm.expense.name} » ira dans l’historique. Le total du domaine passera à ${formatAr(totalTodo(todo) - confirm.expense.price)}.`}
+          text={`« ${confirm.expense.name} » ira dans l’historique. Le total du projet passera à ${formatAr(totalTodo(todo) - confirm.expense.price)}.`}
           onConfirm={() => markDone(confirm.expense.id)} onClose={() => setConfirm(null)} />
       )}
       {confirm?.type === 'delete' && (

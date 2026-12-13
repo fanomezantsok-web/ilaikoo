@@ -5,7 +5,7 @@ async function checkName(name, ignoreId) {
   if (!clean) throw new Error('Le nom est obligatoire.');
   const all = await db.domains.toArray();
   if (all.some((d) => d.id !== ignoreId && d.name.toLowerCase() === clean.toLowerCase())) {
-    throw new Error('Ce domaine existe déjà.');
+    throw new Error('Ce projet existe déjà.');
   }
   return clean;
 }

@@ -11,7 +11,7 @@ export default function DomainCard({ domain, expenses, onRename, onDelete }) {
       <div className="amount" style={{ color: 'var(--gold)' }}>{formatAr(totalTodo(expenses))}</div>
       <div className="muted">{count} produit(s) à acheter</div>
       <div className="row">
-        <Link className="btn gold" to={`/domaine/${domain.id}`}>Ouvrir</Link>
+        <Link className="btn gold" to={`/projet/${domain.id}`}>Ouvrir</Link>
         <button type="button" onClick={onRename}>Renommer</button>
         <button type="button" className="red" onClick={onDelete}>Supprimer</button>
       </div>

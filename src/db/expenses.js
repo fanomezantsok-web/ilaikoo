@@ -25,6 +25,6 @@ export const markDone = (id) => db.expenses.update(id, { status: 'done', doneAt:
 
 export async function restoreExpense(id) {
   const e = await db.expenses.get(id);
-  if (!e?.domainId) throw new Error('Son domaine a été supprimé.');
+  if (!e?.domainId) throw new Error('Son projet a été supprimé.');
   return db.expenses.update(id, { status: 'todo', doneAt: null });
 }
