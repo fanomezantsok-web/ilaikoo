@@ -1,8 +1,8 @@
-
 import { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db.js';
 import Confirm from './Confirm.jsx';
+import Transfer from './Transfer.jsx';
 
 const LABELS = {
   none: 'Aucun dossier choisi',
@@ -17,7 +17,12 @@ export default function BackupStatus({ backup }) {
   const domainCount = useLiveQuery(() => db.domains.count()) ?? 0;
 
   if (!backup.supported) {
-    return <div className="backup muted">Sauvegarde dans un dossier : utilisez Chrome ou Edge sur PC.</div>;
+    return (
+      <div className="backup">
+        <span className="muted">Sauvegarde automatique dans un dossier : Chrome ou Edge sur PC.</span>
+        <Transfer />
+      </div>
+    );
   }
 
   return (
@@ -41,6 +46,8 @@ export default function BackupStatus({ backup }) {
       {backup.folderName && (
         <button type="button" onClick={() => setConfirm('restore')}>Restaurer</button>
       )}
+
+      <Transfer />
 
       {confirm === 'restore' && (
         <Confirm

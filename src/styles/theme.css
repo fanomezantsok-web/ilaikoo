@@ -64,3 +64,8 @@ div.product-image { display: flex; align-items: center; justify-content: center;
 .product-price { font: 700 20px Sora, sans-serif; }
 .product-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .product-actions button { flex: 1; padding: 0 10px; white-space: nowrap; }
+/* Transfert de données : importer et exporter un fichier */
+.transfer { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; padding-top: 12px; border-top: 1px dashed #3A414D; }
+.transfer-title { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
+button.transfer-btn { border-radius: 12px; border-color: var(--gold); background: var(--soft); color: var(--gold); }
+button.transfer-btn:hover { background: var(--gold); color: var(--ink); }
