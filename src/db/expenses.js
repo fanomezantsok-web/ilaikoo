@@ -28,3 +28,24 @@ export async function restoreExpense(id) {
   if (!e?.domainId) throw new Error('Son projet a été supprimé.');
   return db.expenses.update(id, { status: 'todo', doneAt: null });
 }
+// Modifie le nom et/ou la description d'un produit.
+export function updateExpense(id, { name, description }) {
+  const changes = {};
+  if (name !== undefined) {
+    if (!name.trim()) return Promise.reject(new Error('Le nom du produit est obligatoire.'));
+    changes.name = name.trim();
+  }
+  if (description !== undefined) changes.description = description.trim();
+  return db.expenses.update(id, changes);
+}
+
+// Remplace l'image d'un produit et supprime l'ancienne.
+export function replaceImage(id, image) {
+  return db.transaction('rw', db.expenses, db.images, async () => {
+    const e = await db.expenses.get(id);
+    if (!e) throw new Error('Produit introuvable.');
+    const imageId = await db.images.add({ blob: image });
+    await db.expenses.update(id, { imageId });
+    if (e.imageId) await db.images.delete(e.imageId);
+  });
+}

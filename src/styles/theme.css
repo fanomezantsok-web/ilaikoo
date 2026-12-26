@@ -64,8 +64,20 @@ div.product-image { display: flex; align-items: center; justify-content: center;
 .product-price { font: 700 20px Sora, sans-serif; }
 .product-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .product-actions button { flex: 1; padding: 0 10px; white-space: nowrap; }
+
 /* Transfert de données : importer et exporter un fichier */
 .transfer { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; padding-top: 12px; border-top: 1px dashed #3A414D; }
 .transfer-title { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
 button.transfer-btn { border-radius: 12px; border-color: var(--gold); background: var(--soft); color: var(--gold); }
 button.transfer-btn:hover { background: var(--gold); color: var(--ink); }
+
+/* Modification d'un produit */
+.product-media { position: relative; }
+.product-menu-btn { position: absolute; top: 10px; right: 10px; width: 44px; padding: 0; border-radius: 50%; border-color: transparent; background: rgba(14, 17, 22, 0.75); font-size: 22px; }
+.product-menu { position: absolute; top: 60px; right: 10px; z-index: 2; min-width: 190px; display: flex; flex-direction: column; padding: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+.product-menu button { justify-content: flex-start; width: 100%; border: 0; border-radius: 10px; }
+.product-menu button:hover { background: var(--soft); }
+.menu-backdrop { position: fixed; inset: 0; z-index: 1; width: auto; min-height: 0; padding: 0; border: 0; border-radius: 0; background: transparent; cursor: default; }
+.product-line { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.icon-btn { flex: none; width: 44px; padding: 0; margin: -8px -10px -8px 0; border-color: transparent; color: var(--gold); }
+.icon-btn:hover { background: var(--soft); }
