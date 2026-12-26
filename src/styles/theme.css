@@ -81,8 +81,14 @@ button.transfer-btn:hover { background: var(--gold); color: var(--ink); }
 
 .product-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .product-top .product-category { min-width: 0; overflow-wrap: anywhere; }
-.product-top-actions { display: flex; gap: 8px; margin-left: auto; }
 .icon-btn { flex: none; width: 44px; padding: 0; margin: -8px -10px -8px 0; border-color: transparent; color: var(--gold); }
 .icon-btn:hover { background: var(--soft); }
-.product-form { display: flex; flex-direction: column; gap: 8px; flex: 1; }
-.product-form .product-footer { margin-top: auto; }
+
+/* Fenêtre de modification : petite, centrée, fond flou */
+dialog::backdrop {
+  backdrop-filter: blur(6px);
+}
+
+dialog.compact {
+  width: min(440px, 92vw);
+}

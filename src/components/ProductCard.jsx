@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { updateExpense } from '../db/expenses.js';
 import { formatAr, parsePrice } from '../utils/money.js';
+import Modal from './Modal.jsx';
 import Thumb from './Thumb.jsx';
 
 function Pencil() {
@@ -53,43 +54,42 @@ export default function ProductCard({
         )}
       </div>
 
-      {form ? (
-        <form className="product-body" onSubmit={save}>
-          <div className="product-top">
-            <span className="product-category">{categoryName}</span>
-            <div className="product-top-actions">
-              <button type="submit" className="gold">Enregistrer</button>
-              <button type="button" aria-label="Annuler" title="Annuler" onClick={() => setForm(null)}>✕</button>
-            </div>
-          </div>
-          <label>Nom du produit
-            <input value={form.name} onChange={set('name')} autoFocus />
-          </label>
-          <label>Description
-            <textarea rows="3" value={form.description} onChange={set('description')} />
-          </label>
-          <label>Prix estimé (Ar)
-            <input value={form.price} onChange={set('price')} inputMode="numeric" />
-          </label>
-          {error && <div className="error">{error}</div>}
-        </form>
-      ) : (
-        <div className="product-body">
-          <div className="product-top">
-            <span className="product-category">{categoryName}</span>
-            <button type="button" className="icon-btn" aria-label="Modifier le produit" title="Modifier le produit"
-              onClick={start}><Pencil /></button>
-          </div>
-          <h3>{e.name}</h3>
-          {e.description && <p className="muted">{e.description}</p>}
-          <div className="product-footer">
-            <strong className="product-price">{formatAr(e.price)}</strong>
-            <div className="product-actions">
-              <button type="button" className="green" onClick={() => onDone(e)}>✓ Effectuée</button>
-              <button type="button" className="red" onClick={() => onDelete(e)}>Supprimer</button>
-            </div>
+      <div className="product-body">
+        <div className="product-top">
+          <span className="product-category">{categoryName}</span>
+          <button type="button" className="icon-btn" aria-label="Modifier le produit" title="Modifier le produit"
+            onClick={start}><Pencil /></button>
+        </div>
+        <h3>{e.name}</h3>
+        {e.description && <p className="muted">{e.description}</p>}
+        <div className="product-footer">
+          <strong className="product-price">{formatAr(e.price)}</strong>
+          <div className="product-actions">
+            <button type="button" className="green" onClick={() => onDone(e)}>✓ Effectuée</button>
+            <button type="button" className="red" onClick={() => onDelete(e)}>Supprimer</button>
           </div>
         </div>
+      </div>
+
+      {form && (
+        <Modal title="Modifier le produit" className="compact" onClose={() => setForm(null)}>
+          <form onSubmit={save}>
+            <label>Nom du produit
+              <input value={form.name} onChange={set('name')} autoFocus />
+            </label>
+            <label>Description
+              <textarea rows="3" value={form.description} onChange={set('description')} />
+            </label>
+            <label>Prix estimé (Ar)
+              <input value={form.price} onChange={set('price')} inputMode="numeric" />
+            </label>
+            {error && <div className="error">{error}</div>}
+            <div className="row">
+              <button type="button" onClick={() => setForm(null)}>Annuler</button>
+              <button type="submit" className="gold">Enregistrer</button>
+            </div>
+          </form>
+        </Modal>
       )}
     </article>
   );
