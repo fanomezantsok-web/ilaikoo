@@ -28,14 +28,20 @@ export async function restoreExpense(id) {
   if (!e?.domainId) throw new Error('Son projet a été supprimé.');
   return db.expenses.update(id, { status: 'todo', doneAt: null });
 }
-// Modifie le nom et/ou la description d'un produit.
-export function updateExpense(id, { name, description }) {
+// Modifie le nom, la description et/ou le prix d'un produit.
+export function updateExpense(id, { name, description, price }) {
   const changes = {};
   if (name !== undefined) {
     if (!name.trim()) return Promise.reject(new Error('Le nom du produit est obligatoire.'));
     changes.name = name.trim();
   }
   if (description !== undefined) changes.description = description.trim();
+  if (price !== undefined) {
+    if (!Number.isSafeInteger(price) || price <= 0) {
+      return Promise.reject(new Error('Le prix doit être un nombre entier supérieur à 0.'));
+    }
+    changes.price = price;
+  }
   return db.expenses.update(id, changes);
 }
 

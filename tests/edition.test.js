@@ -27,6 +27,15 @@ describe('modification d’un produit', () => {
     expect([e.name, e.description, e.price]).toEqual(['Sneakers', '', 90000]);
   });
 
+  it('modifie le prix et refuse un prix invalide', async () => {
+    const id = await product();
+    await updateExpense(id, { name: 'Baskets', description: 'Blanches', price: 120000 });
+    expect((await db.expenses.get(id)).price).toBe(120000);
+    await expect(updateExpense(id, { price: 0 })).rejects.toThrow('prix');
+    await expect(updateExpense(id, { price: 1.5 })).rejects.toThrow('prix');
+    expect((await db.expenses.get(id)).price).toBe(120000);
+  });
+
   it('refuse un nom vide', async () => {
     const id = await product();
     await expect(updateExpense(id, { name: '  ' })).rejects.toThrow('obligatoire');

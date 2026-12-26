@@ -30,6 +30,7 @@ L'application n'a ni compte ni serveur : les données restent sur l'appareil.
 - Ajouter un produit : nom, catégorie, prix estimé, image et description (image et description facultatives)
 - Afficher les produits en cartes, les filtrer par catégorie et les trier par prix ou par catégorie
 - Voir le total de chaque projet et le total général
+- Modifier le nom, la description et le prix d'un produit, changer ou télécharger son image
 - Marquer une dépense comme effectuée, puis la retrouver dans l'historique
 - Remettre une dépense validée par erreur
 - Télécharger en PDF les dépenses à faire d'un projet
@@ -205,8 +206,5 @@ Dans le dépôt GitHub, ouvrez **Settings → Pages**, puis choisissez **GitHub 
 
 Ces fonctions sont envisagées et **ne sont pas encore disponibles**.
 
-- [ ] Exporter et importer la sauvegarde sur Android et iPhone
-- [ ] Transférer ses données entre PC et téléphone avec ce fichier
-- [ ] Modifier une dépense existante
 - [ ] Indiquer une quantité
 - [ ] Définir une priorité
