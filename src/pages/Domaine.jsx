@@ -28,31 +28,29 @@ export default function Domaine({ domains, expenses }) {
 
   return (
     <>
-      <Link to="/">← Mes projets</Link>
+      <Link to="/" className="back-link">← Mes projets</Link>
       <div className="row between">
-        <div>
-          <h1>{domain.name}</h1>
-          <div className="muted">{todo.length} produit(s) · Total : <strong>{formatAr(totalTodo(todo))}</strong></div>
+        <div className="project-title">
+          <h1 className="page-title">{domain.name}</h1>
+          <div className="project-summary">{todo.length} produit(s) · Total : <strong>{formatAr(totalTodo(todo))}</strong></div>
         </div>
-        <div className="row">
+        <div className="row project-buttons">
           <button type="button" disabled={!todo.length} onClick={() => downloadPdf(domain, categories, todo)}>↓ Télécharger en PDF</button>
           <button type="button" className="gold" onClick={() => setAdding(true)}>+ Ajouter un produit</button>
         </div>
       </div>
-      <div className="row between">
-        <div className="row">
-          <button type="button" className={!filter ? 'gold' : ''} onClick={() => setFilter(null)}>Toutes</button>
+      <div className="toolbar">
+        <div className="row filters" role="group" aria-label="Filtrer par catégorie">
+          <button type="button" className={!filter ? 'gold' : ''} aria-pressed={!filter} onClick={() => setFilter(null)}>Toutes</button>
           {categories.map((c) => (
-            <button type="button" key={c.id} className={filter === c.id ? 'gold' : ''} onClick={() => setFilter(c.id)}>{c.name}</button>
+            <button type="button" key={c.id} className={filter === c.id ? 'gold' : ''} aria-pressed={filter === c.id} onClick={() => setFilter(c.id)}>{c.name}</button>
           ))}
         </div>
-        <label>Trier par
-          <select value={mode} onChange={(e) => setMode(e.target.value)}>
-            <option value="desc">Prix décroissant</option>
-            <option value="asc">Prix croissant</option>
-            <option value="category">Catégorie</option>
-          </select>
-        </label>
+        <select className="sort" aria-label="Trier par" value={mode} onChange={(e) => setMode(e.target.value)}>
+          <option value="desc">Prix décroissant</option>
+          <option value="asc">Prix croissant</option>
+          <option value="category">Catégorie</option>
+        </select>
       </div>
 
       

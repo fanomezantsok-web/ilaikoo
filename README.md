@@ -2,7 +2,7 @@
 
 Application web pour planifier ses achats par projet et connaître leur coût en Ariary (Ar).
 
-**Version en ligne : https://fanomezantsok-web.github.io/ilaikoo/
+**Version en ligne :** https://fanomezantsok-web.github.io/ilaikoo/
 
 ## Sommaire
 
@@ -35,6 +35,7 @@ L'application n'a ni compte ni serveur : les données restent sur l'appareil.
 - Remettre une dépense validée par erreur
 - Télécharger en PDF les dépenses à faire d'un projet
 - Sauvegarder les données dans un dossier du PC et les restaurer
+- Exporter les données dans un fichier et les importer, sur PC comme sur mobile
 - Installer l'application et l'utiliser sans Internet
 
 ## Installer l'application sur son appareil
@@ -95,12 +96,21 @@ npm test
 
 ## Guide d'utilisation
 
-1. Au premier lancement, choisissez un dossier de sauvegarde (sur PC), puis créez votre premier projet.
-2. Ouvrez le projet et cliquez sur **Ajouter un produit**.
-3. Saisissez le nom, la catégorie et le prix. Ajoutez une image et une description si vous le souhaitez.
-4. Filtrez ou triez les cartes selon vos besoins.
-5. Après un achat, cliquez sur **Effectuée** : la dépense quitte le total et rejoint l'historique.
+1. Au premier lancement, créez votre premier projet. Si vous avez déjà une sauvegarde, utilisez plutôt **Gérer**.
+2. Cliquez sur **Ouvrir**, puis sur **+ Ajouter un produit**.
+3. Saisissez le nom, la catégorie et le prix. Dans **Catégorie**, choisissez une catégorie existante ou écrivez-en une nouvelle. Ajoutez une image et une description si vous le souhaitez.
+4. Filtrez les cartes par catégorie, ou changez le tri.
+5. Après un achat, cliquez sur **Effectuée** : la dépense quitte le total et rejoint l'historique. **Remettre** annule une validation faite par erreur.
 6. Pour obtenir la liste à faire, cliquez sur **Télécharger en PDF**.
+
+Les autres actions :
+
+| Pour | Où cliquer |
+| --- | --- |
+| Renommer ou supprimer un projet | Menu **⋮** de la carte du projet, sur l'accueil |
+| Modifier le nom, le prix ou la description | Crayon de la carte du produit |
+| Changer ou télécharger l'image | Menu **⋮** sur l'image du produit |
+| Sauvegarder, restaurer, exporter ou importer | **Gérer**, à côté de l'état de la sauvegarde |
 
 **Supprimer** efface définitivement une dépense, sans l'ajouter à l'historique.
 
@@ -123,7 +133,7 @@ flowchart LR
     C -- bouton Restaurer --> B
 ```
 
-Si le navigateur redemande l'accès au dossier, l'application affiche **Sauvegarde en attente** : cliquez sur **Autoriser**.
+Pour choisir le dossier, cliquez sur **Gérer**, puis sur **Choisir un dossier**. L'état de la sauvegarde reste affiché à côté de **Gérer**. Si le navigateur redemande l'accès au dossier, il indique **En attente** : cliquez sur **Autoriser**.
 
 Le dossier contient :
 
@@ -133,7 +143,11 @@ Le dossier contient :
 | `donnees-precedentes.json` | Version précédente, en secours |
 | `images/` | Images des produits |
 
-**Restaurer sur un PC neuf ou après un effacement :** cliquez sur **Choisir un dossier**, sélectionnez le dossier de sauvegarde, puis cliquez sur **Restaurer**.
+**Restaurer sur un PC neuf ou après un effacement :** cliquez sur **Gérer**, puis sur **Choisir un dossier**, sélectionnez le dossier de sauvegarde et cliquez sur **Restaurer**.
+
+### 3. Le fichier d'export (PC et mobile)
+
+Dans **Gérer**, **Exporter en un fichier** réunit toutes les données, images comprises, dans un seul fichier. **Importer un fichier** les reprend sur le même appareil ou sur un autre. L'importation **remplace** les données présentes.
 
 **Compatibilité :** la sauvegarde dans un dossier est prévue pour Chrome et Edge sur PC. Elle n'est pas disponible sur iPhone, et n'a pas été testée sur Android. Les appareils ne se synchronisent pas entre eux.
 

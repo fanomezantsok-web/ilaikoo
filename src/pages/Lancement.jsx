@@ -10,8 +10,9 @@ export default function Lancement({ backup }) {
         <div className="brand">Ilaikoo<span>.</span></div>
         <h1>Créez votre premier projet</h1>
         <p className="muted">Un projet regroupe les dépenses qui vont ensemble.</p>
-        <BackupStatus backup={backup} />
         <NameForm action="Créer le projet" onSubmit={createDomain} />
+        <p className="muted">Vous avez déjà une sauvegarde ? Utilisez « Gérer ».</p>
+        <BackupStatus backup={backup} />
       </section>
     </div>
   );

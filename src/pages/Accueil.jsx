@@ -16,12 +16,12 @@ export default function Accueil({ domains, expenses }) {
   return (
     <>
       <section className="hero">
-        <div>Total général à dépenser</div>
+        <div className="hero-label">Total général à dépenser</div>
         <div className="amount">{formatAr(totalTodo(expenses))}</div>
-        <div>{domains.length} projet(s) · {count} produit(s)</div>
+        <div className="hero-count">{domains.length} projet(s) · {count} produit(s)</div>
       </section>
-      <div className="row between">
-        <h1>Mes projets</h1>
+      <div className="row between page-head">
+        <h1 className="page-title">Mes projets</h1>
         <button type="button" className="gold" onClick={() => setDialog({ type: 'create' })}>+ Nouveau projet</button>
       </div>
       <div className="grid">

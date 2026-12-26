@@ -16,11 +16,11 @@ export default function NameForm({ initial = '', action, onSubmit, onCancel }) {
   }
 
   return (
-    <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+    <form onSubmit={submit} className="name-form">
       <label>Nom du projet
         <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Apprentissage" autoFocus />
       </label>
-      {error && <div className="error">{error}</div>}
+      {error && <div className="error" role="alert">{error}</div>}
       <div className="row">
         {onCancel && <button type="button" onClick={onCancel}>Annuler</button>}
         <button type="submit" className="gold">{action}</button>

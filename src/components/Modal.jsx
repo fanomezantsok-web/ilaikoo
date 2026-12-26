@@ -12,6 +12,8 @@ export default function Modal({ title, onClose, className, children }) {
       ref={ref}
       className={className}
       onCancel={(e) => {
+        // Ignore l'annulation venue d'une fenêtre imbriquée ou d'un choix de fichier.
+        if (e.target !== ref.current) return;
         e.preventDefault();
         onClose();
       }}

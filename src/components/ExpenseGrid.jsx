@@ -7,13 +7,11 @@ import ProductCard from './ProductCard.jsx';
 export default function ExpenseGrid({ expenses, categories, onDone, onDelete }) {
   const fileInput = useRef(null);
   const target = useRef(null); // produit dont on change l'image
-  const [menuId, setMenuId] = useState(null);
   const [error, setError] = useState('');
 
   if (!expenses.length) return <p className="muted">Aucun produit à acheter ici.</p>;
 
   function chooseImage(e) {
-    setMenuId(null);
     target.current = e;
     fileInput.current.click();
   }
@@ -31,7 +29,6 @@ export default function ExpenseGrid({ expenses, categories, onDone, onDelete }) 
   }
 
   async function downloadImage(e) {
-    setMenuId(null);
     const image = await db.images.get(e.imageId);
     if (!image) return;
     const url = URL.createObjectURL(image.blob);
@@ -53,8 +50,6 @@ export default function ExpenseGrid({ expenses, categories, onDone, onDelete }) 
             key={e.id}
             expense={e}
             categoryName={categories.find((c) => c.id === e.categoryId)?.name}
-            menuOpen={menuId === e.id}
-            onMenu={() => setMenuId(menuId === e.id ? null : e.id)}
             onChangeImage={() => chooseImage(e)}
             onDownloadImage={() => downloadImage(e)}
             onDone={onDone}

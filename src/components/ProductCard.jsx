@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { updateExpense } from '../db/expenses.js';
 import { formatAr, parsePrice } from '../utils/money.js';
+import Menu from './Menu.jsx';
 import Modal from './Modal.jsx';
 import Thumb from './Thumb.jsx';
 
@@ -15,7 +16,7 @@ function Pencil() {
 }
 
 export default function ProductCard({
-  expense: e, categoryName, menuOpen, onMenu, onChangeImage, onDownloadImage, onDone, onDelete,
+  expense: e, categoryName, onChangeImage, onDownloadImage, onDone, onDelete,
 }) {
   const [form, setForm] = useState(null); // null = lecture, sinon = modification
   const [error, setError] = useState('');
@@ -42,16 +43,10 @@ export default function ProductCard({
     <article className="product">
       <div className="product-media">
         <Thumb imageId={e.imageId} className="product-image" />
-        <button type="button" className="product-menu-btn" aria-label="Options de l’image" onClick={onMenu}>⋮</button>
-        {menuOpen && (
-          <>
-            <button type="button" className="menu-backdrop" aria-label="Fermer" onClick={onMenu} />
-            <div className="product-menu">
-              <button type="button" onClick={onChangeImage}>Changer l’image</button>
-              {e.imageId && <button type="button" onClick={onDownloadImage}>Télécharger l’image</button>}
-            </div>
-          </>
-        )}
+        <Menu className="product-menu" label="Options de l’image" items={[
+          { label: 'Changer l’image', onClick: onChangeImage },
+          ...(e.imageId ? [{ label: 'Télécharger l’image', onClick: onDownloadImage }] : []),
+        ]} />
       </div>
 
       <div className="product-body">
@@ -72,18 +67,18 @@ export default function ProductCard({
       </div>
 
       {form && (
-        <Modal title="Modifier le produit" className="compact" onClose={() => setForm(null)}>
+        <Modal title="Modifier le produit" className="edit" onClose={() => setForm(null)}>
           <form onSubmit={save}>
             <label>Nom du produit
               <input value={form.name} onChange={set('name')} autoFocus />
             </label>
-            <label>Description
-              <textarea rows="3" value={form.description} onChange={set('description')} />
-            </label>
             <label>Prix estimé (Ar)
               <input value={form.price} onChange={set('price')} inputMode="numeric" />
             </label>
-            {error && <div className="error">{error}</div>}
+            <label>Description
+              <textarea rows="3" value={form.description} onChange={set('description')} />
+            </label>
+            {error && <div className="error" role="alert">{error}</div>}
             <div className="row">
               <button type="button" onClick={() => setForm(null)}>Annuler</button>
               <button type="submit" className="gold">Enregistrer</button>
